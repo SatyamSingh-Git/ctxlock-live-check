@@ -1,9 +1,13 @@
 name: ctxlock
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main]   # code scanning compares pull requests with this analysis
 
 permissions:
   contents: read
   pull-requests: write   # for the pull request comment
+  security-events: write   # for the upload
 
 jobs:
   context:
@@ -16,4 +20,4 @@ jobs:
         with:
           # 'true' also uploads findings to GitHub code scanning; it needs security-events: write. See
           # https://github.com/SatyamSingh-Git/ctxlock/blob/main/the-guide/github-action.md#code-scanning
-          sarif: 'false'
+          sarif: 'true'
